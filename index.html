@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jyoti Path: The Diwali Light Weaver</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="hud-bar">
+      <div class="brand">
+        <span class="diya-icon">🪔</span>
+        <div>
+          <h1>JYOTI PATH</h1>
+          <p class="subtitle">The Diwali Light Weaver</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <span class="label">LEVEL</span>
+          <span id="ui-level" class="value">1 / 5</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">MIRRORS</span>
+          <span id="ui-mirrors" class="value">0 / 0</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">DIYAS LIT</span>
+          <span id="ui-diyas" class="value">0 / 0</span>
+        </div>
+        <div class="stat-box">
+          <span class="label">SCORE</span>
+          <span id="ui-score" class="value">0</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-audio" class="btn secondary" title="Toggle Ambient Sitar Synth">🔊 Audio: ON</button>
+        <button id="btn-clear" class="btn secondary" title="Remove All Placed Mirrors">↺ Clear Mirrors</button>
+        <button id="btn-help" class="btn secondary">? How to Play</button>
+      </div>
+    </header>
+
+    <main class="canvas-wrapper">
+      <canvas id="gameCanvas" width="1040" height="620"></canvas>
+
+      <!-- Title / Start Overlay -->
+      <div id="overlay-start" class="overlay active">
+        <div class="modal-card">
+          <div class="rangoli-badge">✨ FESTIVAL OF LIGHTS EDITION ✨</div>
+          <h2>JYOTI PATH</h2>
+          <p class="tagline">Banish the Amavasya darkness by weaving golden beams of sacred flame across ancient temple courtyards.</p>
+          <div class="mechanics-grid">
+            <div class="mech-item">
+              <strong>1. Place Brass Mirrors</strong>
+              <span>Click any empty courtyard tile to place a 45° reflective mirror.</span>
+            </div>
+            <div class="mech-item">
+              <strong>2. Rotate &amp; Split Light</strong>
+              <span>Click a placed mirror to rotate it. Guide beams through Crystal Prisms to split light!</span>
+            </div>
+            <div class="mech-item">
+              <strong>3. Awaken Every Diya</strong>
+              <span>Illuminate all unlit clay Diyas while avoiding dark obsidian walls.</span>
+            </div>
+          </div>
+          <button id="btn-start-game" class="btn primary large">Ignite the First Lamp</button>
+        </div>
+      </div>
+
+      <!-- How to Play Overlay -->
+      <div id="overlay-help" class="overlay">
+        <div class="modal-card">
+          <h3>Sacred Courtyard Guide</h3>
+          <ul class="help-list">
+            <li><strong>Left-Click Empty Tile:</strong> Place a brass mirror (up to the level limit).</li>
+            <li><strong>Left-Click Existing Mirror:</strong> Rotate mirror between <code>/</code> and <code>\</code> angles.</li>
+            <li><strong>Right-Click Existing Mirror:</strong> Pick up mirror to reclaim it.</li>
+            <li><strong>Lotus Prisms (💎):</strong> Split one incoming light beam into two perpendicular beams.</li>
+            <li><strong>Rangoli Bonus Orbs (🌸):</strong> Pass light through petals for +250 bonus points!</li>
+          </ul>
+          <button id="btn-close-help" class="btn primary">Resume Weaving</button>
+        </div>
+      </div>
+
+      <!-- Level Complete Overlay -->
+      <div id="overlay-level" class="overlay">
+        <div class="modal-card">
+          <div class="rangoli-badge">🪔 COURTYARD ILLUMINATED 🪔</div>
+          <h3 id="level-complete-title">Courtyard Cleared!</h3>
+          <p id="level-complete-desc">The darkness recedes as the sacred lamps glow in harmony.</p>
+          <div class="score-summary">
+            <div><span>Mirrors Saved Bonus:</span> <strong id="bonus-mirrors">+0</strong></div>
+            <div><span>Rangoli Petals Lit:</span> <strong id="bonus-rangoli">+0</strong></div>
+            <div><span>Total Score:</span> <strong id="bonus-total">0</strong></div>
+          </div>
+          <button id="btn-next-level" class="btn primary large">Next Courtyard →</button>
+        </div>
+      </div>
+
+      <!-- Victory Overlay -->
+      <div id="overlay-victory" class="overlay">
+        <div class="modal-card">
+          <div class="rangoli-badge">🎆 SHUBH DIWALI 🎆</div>
+          <h2>All Courtyards Illuminated!</h2>
+          <p>You have brought radiant light across all five sacred courtyards and celebrated the triumph of light over darkness.</p>
+          <div class="final-score-box">
+            <span>FINAL SCORE</span>
+            <strong id="final-score-val">0</strong>
+          </div>
+          <button id="btn-replay" class="btn primary large">Play Again</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer-bar">
+      <span><strong>Controls:</strong> Click tile to place mirror • Click mirror to rotate • Right-click mirror to remove</span>
+      <span>Built for Festival Game Dev Challenge • Diwali Theme</span>
+    </footer>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
